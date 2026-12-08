@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Everafter Wedding Organizer | Demo Preview</title>
+  <meta name="description" content="Wedding organizer untuk perayaan pernikahan yang personal, hangat, dan berkesan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F6F1;
+      --surface: #EFECE4;
+      --ink: #292923;
+      --muted: #77766D;
+      --accent: #A68B65;
+      --accent-dark: #786044;
+      --line: #DDD8CD;
+      --dark: #302F29;
+      --page-pad: 7.2%;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .demo-ribbon { position: relative; z-index: 30; width: 100%; padding: 8px 12px; text-align: center; background: var(--ink); color: var(--bg); font-size: 9px; font-weight: 600; letter-spacing: .19em; }
+    .site-header { height: 88px; padding: 0 var(--page-pad); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(41,41,35,.12); position: relative; z-index: 20; background: var(--bg); }
+    .brand-lockup { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 150px; }
+    .brand-script,.footer-brand { font-family: "Playfair Display",serif; font-style: italic; font-size: 32px; line-height: 1; letter-spacing: -.06em; }
+    .brand-descriptor { font-size: 8px; letter-spacing: .23em; }
+    .desktop-nav { display: flex; gap: clamp(18px,3vw,44px); }
+    .desktop-nav a,.header-cta { font-size: 11px; letter-spacing: .04em; }
+    .desktop-nav a { color: #5f5e55; transition: color .2s; }
+    .desktop-nav a:hover { color: var(--accent-dark); }
+    .header-cta { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--ink); padding: 9px 0; }
+    .menu-toggle,.mobile-nav { display: none; }
+    .hero { min-height: 690px; padding: 72px var(--page-pad) 62px; display: grid; grid-template-columns: .88fr 1.12fr; gap: 5.5%; position: relative; align-items: center; }
+    .hero-copy { padding: 15px 0 42px; max-width: 530px; }
+    .eyebrow { color: var(--accent-dark); font-size: 9px; font-weight: 600; letter-spacing: .2em; line-height: 1.7; }
+    .hero h1 { font-family: "Playfair Display",serif; font-weight: 400; font-size: clamp(65px,8vw,112px); line-height: .98; letter-spacing: -.065em; margin: 26px 0; }
+    .hero h1 em { color: var(--accent); font-weight: 400; }
+    .hero-description { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 385px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 17px; min-height: 48px; padding: 0 20px; font-size: 10px; letter-spacing: .07em; transition: transform .2s,background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-dark { background: var(--ink); color: #fff; }
+    .text-link,.underlined-link { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .08em; }
+    .hero-footnote { display: flex; align-items: center; gap: 10px; margin-top: 70px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .small-line { width: 26px; height: 1px; background: var(--accent); }
+    .hero-visual { position: relative; min-width: 0; }
+    .photo { position: relative; overflow: hidden; background: linear-gradient(135deg,#ddd5c7,#bcb2a2 48%,#eee9df); }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+    .photo-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(41,41,35,.55); text-align: center; }
+    .photo-fallback span { font-size: 9px; letter-spacing: .2em; }
+    .photo-fallback small { font-family: monospace; font-size: 10px; }
+    .hero-image { height: clamp(390px,48vw,570px); }
+    .hero-image-caption { display: flex; justify-content: space-between; margin-top: 13px; font-size: 8px; letter-spacing: .16em; color: var(--muted); }
+    .hero-stamp { position: absolute; width: 100px; height: 100px; border: 1px solid rgba(248,246,241,.85); border-radius: 50%; display: grid; place-content: center; text-align: center; color: white; font-family: "Playfair Display",serif; font-size: 14px; line-height: 1.12; letter-spacing: .12em; top: 10%; left: -50px; transform: rotate(-12deg); z-index: 4; }
+    .scroll-cue { position: absolute; bottom: 24px; left: var(--page-pad); display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: 8px; letter-spacing: .17em; }
+    .section-pad { padding: 115px 10%; }
+    .section-kicker { display: flex; gap: 20px; color: var(--accent-dark); font-size: 9px; letter-spacing: .18em; align-items: center; }
+    .section-kicker span:first-child { color: #aaa397; }
+    .intro-section { background: var(--surface); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; align-items: center; margin-top: 54px; }
+    .intro-image-wrap { position: relative; padding: 0 34px 35px 0; }
+    .intro-image { height: 520px; z-index: 1; }
+    .intro-image-wrap:after { content: ""; position: absolute; width: 55%; height: 60%; border: 1px solid #c9bba6; right: 0; bottom: 0; z-index: 0; }
+    .image-note { position: absolute; z-index: 3; bottom: 10px; left: 20px; color: white; font-size: 8px; letter-spacing: .18em; }
+    .intro-copy { max-width: 490px; }
+    h2 { font-family: "Playfair Display",serif; font-size: clamp(38px,4.5vw,62px); font-weight: 400; line-height: 1.12; letter-spacing: -.045em; margin: 17px 0 24px; }
+    .body-copy { color: var(--muted); font-size: 12px; line-height: 2; }
+    .signature { margin: 28px 0 34px; font-family: "Playfair Display",serif; font-style: italic; color: var(--accent-dark); font-size: 19px; }
+    .underlined-link { border-bottom: 1px solid var(--accent); padding-bottom: 10px; }
+    .section-heading-row { display: grid; grid-template-columns: 1fr .55fr; gap: 10%; align-items: end; margin: 45px 0 50px; }
+    .section-heading-row h2 { max-width: 600px; margin: 0; }
+    .section-heading-row .body-copy { max-width: 360px; }
+    .service-list { border-top: 1px solid var(--line); }
+    .service-item { display: grid; grid-template-columns: 60px 1fr 1.1fr 24px; gap: 25px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .service-number { color: var(--accent); font-size: 10px; }
+    .service-item h3 { font-family: "Playfair Display",serif; font-size: 23px; font-weight: 400; margin: 0; }
+    .service-item p { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 0; max-width: 430px; }
+    .service-arrow { color: var(--accent); font-size: 19px; }
+    .packages-section { background: #EAE5DA; }
+    .packages-heading { max-width: 750px; margin: 45px 0 48px; }
+    .packages-heading h2 { margin: 0 0 18px; }
+    .packages-heading p { max-width: 470px; }
+    .package-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; align-items: stretch; }
+    .package-card { padding: 30px 26px 25px; background: var(--bg); min-width: 0; display: flex; flex-direction: column; border: 1px solid rgba(120,96,68,.12); }
+    .package-card.featured { background: #302F29; color: #F8F6F1; transform: translateY(-12px); }
+    .package-top { display: flex; justify-content: space-between; gap: 8px; font-size: 8px; letter-spacing: .16em; color: var(--accent-dark); }
+    .featured .package-top { color: #d5c3a6; }
+    .popular-label { color: #e5d5bb; }
+    .package-subtitle { color: var(--muted); font-size: 10px; margin: 42px 0 9px; }
+    .featured .package-subtitle,.featured .package-description { color: #c3c0b7; }
+    .package-card h3 { font-family: "Playfair Display",serif; font-size: 31px; font-weight: 400; margin: 0; }
+    .package-description { color: var(--muted); font-size: 11px; line-height: 1.8; min-height: 58px; }
+    .package-rule { height: 1px; background: var(--line); margin: 20px 0; }
+    .featured .package-rule { background: #55534a; }
+    .package-card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 13px; }
+    .package-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 10px; line-height: 1.6; color: var(--muted); }
+    .featured li { color: #e0ddd4; }
+    .package-card li:before { content: "✓"; color: var(--accent); }
+    .package-link { margin-top: auto; padding-top: 17px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-size: 9px; letter-spacing: .07em; }
+    .featured .package-link { border-color: #55534a; }
+    .price-note { color: var(--muted); font-size: 10px; text-align: center; margin: 30px 0 0; }
+    .portfolio-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin: 45px 0 48px; }
+    .portfolio-heading h2 { max-width: 570px; margin: 0; }
+    .portfolio-heading p { color: var(--muted); font-size: 11px; }
+    .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 24px; }
+    .portfolio-card:nth-child(even) { margin-top: 75px; }
+    .portfolio-image { height: clamp(260px,37vw,470px); }
+    .portfolio-card:nth-child(even) .portfolio-image { height: clamp(240px,31vw,390px); }
+    .portfolio-meta { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 15px; }
+    .portfolio-meta h3 { font-family: "Playfair Display",serif; font-size: 23px; font-weight: 400; margin: 0 0 6px; }
+    .portfolio-meta p,.portfolio-meta>span { color: var(--muted); font-size: 9px; letter-spacing: .04em; margin: 0; }
+    .portfolio-meta p span { padding: 0 5px; }
+    .process-section { background: var(--surface); }
+    .process-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 45px 0 55px; }
+    .process-heading h2 { max-width: 580px; margin: 0; }
+    .process-heading p { max-width: 220px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line); }
+    .process-step { padding: 25px 22px 0 0; }
+    .process-step>span { color: var(--accent); font-size: 10px; }
+    .process-step h3 { font-family: "Playfair Display",serif; font-size: 22px; font-weight: 400; margin: 35px 0 12px; }
+    .process-step p { color: var(--muted); font-size: 10px; line-height: 1.9; max-width: 210px; }
+    .testimonial-section { background: #EAE5DA; }
+    .testimonial-heading { text-align: center; max-width: 580px; margin: 45px auto; }
+    .testimonial-heading h2 { margin: 12px 0 0; }
+    .testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: auto; }
+    .testimonial-card { background: var(--bg); padding: 35px 38px; }
+    .quote-mark { font-family: "Playfair Display",serif; font-size: 54px; line-height: .8; color: var(--accent); }
+    .quote-text { font-family: "Playfair Display",serif; font-size: 20px; line-height: 1.55; min-height: 125px; }
+    .quote-by { display: flex; flex-direction: column; gap: 5px; border-top: 1px solid var(--line); padding-top: 17px; }
+    .quote-by strong { font-size: 10px; font-weight: 600; }
+    .quote-by span { font-size: 8px; color: var(--muted); }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; margin-top: 48px; }
+    .faq-layout h2 { max-width: 400px; margin: 0; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item:first-child { border-top: 1px solid var(--line); }
+    .faq-item button { width: 100%; padding: 21px 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 15px; text-align: left; color: var(--ink); font-family: "Playfair Display",serif; font-size: 17px; cursor: pointer; }
+    .faq-item button span:last-child { color: var(--accent); transition: transform .2s; }
+    .faq-item.open button span:last-child { transform: rotate(180deg); }
+    .faq-item>p { color: var(--muted); font-size: 11px; line-height: 1.9; max-width: 600px; margin: 0 35px 20px 0; }
+    .closing-section { min-height: 570px; display: grid; grid-template-columns: 1fr 1fr; background: var(--dark); color: #F8F6F1; }
+    .closing-image { min-height: 570px; }
+    .closing-image .photo { height: 100%; min-height: 570px; background: linear-gradient(135deg,#8d8070,#51483e); }
+    .closing-content { padding: 90px clamp(35px,8vw,125px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .closing-content .eyebrow { color: #d0b58e; }
+    .closing-content h2 { font-size: clamp(43px,5vw,68px); max-width: 500px; margin: 22px 0; }
+    .closing-content>p:not(.eyebrow) { color: #c3c0b7; font-size: 12px; line-height: 1.9; max-width: 360px; }
+    .button-light { background: #F8F6F1; color: var(--ink); margin-top: 25px; }
+    .contact-details { display: flex; flex-direction: column; gap: 9px; margin-top: 42px; color: #b8b4a9; font-size: 9px; }
+    .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 34px var(--page-pad); background: #24241F; color: #d6d2c8; }
+    .footer-brand { font-size: 27px; color: #F8F6F1; }
+    .site-footer>span,.footer-social { font-size: 8px; letter-spacing: .08em; color: #aaa69c; }
+    .footer-social { display: flex; align-items: center; gap: 8px; }
+    .zigft-credit { color: #d1b58b !important; }
+    .floating-whatsapp { position: fixed; z-index: 25; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 9px; padding: 13px 17px; background: var(--ink); color: white; border-radius: 50px; box-shadow: 0 8px 28px rgba(0,0,0,.16); font-size: 10px; letter-spacing: .06em; }
+    .floating-whatsapp b { color: #d4bd9a; font-size: 15px; }
+    @media (min-width:1500px) { .hero,.section-pad { padding-left: max(10%,calc((100vw - 1320px)/2)); padding-right: max(10%,calc((100vw - 1320px)/2)); } }
+    @media (max-width:1000px) {
+      :root { --page-pad: 5%; }
+      .hero { padding-left: 6%; padding-right: 6%; gap: 4%; min-height: 620px; }
+      .section-pad { padding: 90px 7%; }
+      .desktop-nav { gap: 18px; }
+      .package-card { padding: 25px 19px; }
+      .closing-content { padding: 70px 8%; }
+    }
+    @media (max-width:760px) {
+      html { scroll-padding-top: 72px; }
+      .demo-ribbon { font-size: 8px; padding: 8px 6px; letter-spacing: .13em; }
+      .site-header { height: 72px; padding: 0 6%; }
+      .brand-lockup { align-items: flex-start; min-width: 0; }
+      .brand-script { font-size: 29px; }
+      .brand-descriptor { font-size: 7px; }
+      .desktop-nav,.header-cta { display: none; }
+      .menu-toggle { display: grid; place-items: center; border: 0; background: none; color: var(--ink); padding: 8px; font-size: 23px; cursor: pointer; }
+      .mobile-nav { display: flex; position: absolute; z-index: 19; top: 113px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 16px 7% 24px; border-bottom: 1px solid var(--line); box-shadow: 0 15px 25px rgba(0,0,0,.06); }
+      .mobile-nav[hidden] { display: none; }
+      .mobile-nav a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 35px; padding: 60px 6% 65px; min-height: 0; }
+      .hero-copy { padding: 0; }
+      .hero h1 { font-size: clamp(66px,16vw,100px); margin: 20px 0; }
+      .hero-description { max-width: 440px; font-size: 13px; }
+      .hero-actions { gap: 20px; margin-top: 27px; }
+      .hero-footnote { margin-top: 36px; }
+      .hero-image { height: clamp(340px,105vw,520px); }
+      .hero-stamp { width: 78px; height: 78px; left: auto; right: -9px; top: -23px; font-size: 11px; }
+      .scroll-cue { display: none; }
+      .section-pad { padding: 76px 6%; }
+      .intro-grid { grid-template-columns: 1fr; gap: 42px; margin-top: 38px; }
+      .intro-image-wrap { max-width: 520px; }
+      .intro-image { height: clamp(350px,100vw,500px); }
+      .intro-copy { max-width: 620px; }
+      .section-heading-row { grid-template-columns: 1fr; gap: 12px; margin: 38px 0 35px; }
+      .service-item { grid-template-columns: 35px 1fr 20px; gap: 13px; padding: 22px 0; }
+      .service-item h3 { font-size: 20px; }
+      .service-item p { grid-column: 2 / 3; grid-row: 2; }
+      .service-arrow { grid-column: 3; grid-row: 1; }
+      .package-grid { grid-template-columns: 1fr; gap: 13px; }
+      .package-card.featured { transform: none; }
+      .package-card { padding: 27px; }
+      .package-subtitle { margin-top: 28px; }
+      .package-description { min-height: 0; }
+      .portfolio-heading { display: block; margin: 38px 0 32px; }
+      .portfolio-heading p { margin-top: 15px; }
+      .portfolio-grid { gap: 28px 14px; }
+      .portfolio-card:nth-child(even) { margin-top: 45px; }
+      .portfolio-image,.portfolio-card:nth-child(even) .portfolio-image { height: clamp(190px,55vw,340px); }
+      .portfolio-meta h3 { font-size: 18px; }
+      .portfolio-meta p,.portfolio-meta>span { font-size: 8px; }
+      .process-heading { display: block; margin: 38px 0; }
+      .process-heading p { max-width: 400px; }
+      .process-grid { grid-template-columns: 1fr 1fr; row-gap: 25px; }
+      .process-step { padding-right: 16px; }
+      .process-step h3 { margin-top: 20px; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .testimonial-card { padding: 28px; }
+      .quote-text { min-height: 0; font-size: 19px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 38px; }
+      .closing-section { grid-template-columns: 1fr; }
+      .closing-image,.closing-image .photo { min-height: 350px; height: 350px; }
+      .closing-content { padding: 65px 7%; }
+      .closing-content h2 { font-size: clamp(43px,12vw,62px); }
+      .site-footer { padding: 30px 6%; display: grid; grid-template-columns: 1fr 1fr; }
+      .site-footer>span:nth-child(2) { text-align: right; }
+      .site-footer>span:last-child { text-align: right; }
+      .floating-whatsapp { right: 14px; bottom: 14px; padding: 12px 14px; }
+    }
+    @media (max-width:420px) {
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .hero-image { height: 370px; }
+      .section-pad { padding-top: 66px; padding-bottom: 66px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-card:nth-child(even) { margin-top: 0; }
+      .portfolio-image,.portfolio-card:nth-child(even) .portfolio-image { height: 310px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { display: grid; grid-template-columns: 35px 1fr; gap: 10px; padding-top: 17px; }
+      .process-step h3 { margin: 0 0 8px; }
+      .process-step p { margin: 0; max-width: none; }
+      .site-footer { grid-template-columns: 1fr; }
+      .site-footer>span:nth-child(2),.site-footer>span:last-child { text-align: left; }
+      .footer-brand { margin-bottom: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon" id="demoRibbon">DEMO PREVIEW — BUATAN ZIGFT STUDIO</div>
+
+  <header class="site-header">
+    <a href="#home" class="brand-lockup" aria-label="Everafter home">
+      <span class="brand-script" id="brandLogo">everafter</span>
+      <span class="brand-descriptor" id="brandDescriptor">WEDDING ORGANIZER</span>
+    </a>
+    <nav class="desktop-nav" id="desktopNav">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#process">Our Process</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="#contact" id="headerCta">Let's talk <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" hidden>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#process">Our Process</a><a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">A WEDDING EXPERIENCE, MADE PERSONAL</p>
+        <h1><span id="heroTitle1">A day to</span><br><em id="heroTitle2">remember.</em></h1>
+        <p class="hero-description" id="heroDescription">Bukan hanya tentang sebuah acara. Ini tentang cerita kalian, dirangkai menjadi perayaan yang penuh makna.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#contact" id="heroPrimary">Rencanakan pernikahan <span>↗</span></a>
+          <a class="text-link" href="#portfolio" id="heroSecondary">Jelajahi karya kami <span>↓</span></a>
+        </div>
+        <div class="hero-footnote"><span class="small-line"></span><span id="brandLocation">Jakarta, Indonesia</span><span>·</span><span id="brandEstablished">Since 2018</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo hero-image"><div class="photo-fallback"><span>UPLOAD FOTO HERO</span><small>gambar/hero.jpg</small></div><img id="heroImage" src="gambar/hero.jpg" alt="Dekorasi resepsi pernikahan elegan dengan bunga putih"></div>
+        <div class="hero-image-caption"><span>01 / THE BEGINNING</span><span>MADE WITH INTENTION</span></div>
+        <div class="hero-stamp">LOVE<br>IN<br>DETAIL</div>
+      </div>
+      <a href="#about" class="scroll-cue">SCROLL TO DISCOVER <span>↓</span></a>
+    </section>
+
+    <section class="intro-section section-pad" id="about">
+      <div class="section-kicker"><span>01</span><span>THE HEART BEHIND EVERY DETAIL</span></div>
+      <div class="intro-grid">
+        <div class="intro-image-wrap">
+          <div class="photo intro-image"><div class="photo-fallback"><span>UPLOAD FOTO ABOUT</span><small>gambar/about.jpg</small></div><img id="aboutImage" src="gambar/about.jpg" alt="Tim wedding organizer sedang menyiapkan detail acara"></div>
+          <span class="image-note">A TEAM THAT CARES</span>
+        </div>
+        <div class="intro-copy">
+          <p class="eyebrow">A LITTLE ABOUT US</p>
+          <h2 id="aboutTitle">Every love story deserves its own kind of magic.</h2>
+          <p class="body-copy" id="aboutDescription">Kami percaya setiap pasangan memiliki cerita yang berbeda. Karena itu, setiap perayaan kami rancang dengan mendengarkan, memahami, dan menerjemahkan karakter kalian ke dalam pengalaman yang autentik.</p>
+          <p class="signature" id="aboutSignature">With love, Everafter Team</p>
+          <a href="#services" class="underlined-link">GET TO KNOW OUR SERVICES <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section section-pad" id="services">
+      <div class="section-kicker"><span>02</span><span>WHAT WE DO</span></div>
+      <div class="section-heading-row">
+        <h2 id="servicesTitle">Thoughtfully planned. Beautifully delivered.</h2>
+        <p class="body-copy" id="servicesIntro">Dari perencanaan menyeluruh hingga koordinasi di hari istimewa, kami hadir untuk membuat perjalanan menuju hari pernikahan terasa lebih tenang.</p>
+      </div>
+      <div class="service-list" id="serviceList"></div>
+    </section>
+
+    <section class="packages-section section-pad" id="packages">
+      <div class="section-kicker"><span>03</span><span>OUR SERVICES, YOUR WAY</span></div>
+      <div class="packages-heading"><h2 id="packagesTitle">A thoughtful beginning to forever.</h2><p class="body-copy" id="packagesIntro">Setiap pasangan memiliki kebutuhan yang berbeda. Ceritakan rencana kalian, dan kami akan membantu menemukan layanan yang tepat.</p></div>
+      <div class="package-grid" id="packageGrid"></div>
+      <p class="price-note" id="priceNote">Penawaran disesuaikan dengan kebutuhan, lokasi, dan skala acara.</p>
+    </section>
+
+    <section class="portfolio-section section-pad" id="portfolio">
+      <div class="section-kicker"><span>04</span><span>A COLLECTION OF MOMENTS</span></div>
+      <div class="portfolio-heading"><h2 id="portfolioTitle">Celebrations with a story to tell.</h2><p id="portfolioIntro">Setiap detail punya alasan. Setiap momen punya cerita.</p></div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <section class="process-section section-pad" id="process">
+      <div class="section-kicker"><span>05</span><span>THE JOURNEY</span></div>
+      <div class="process-heading"><h2 id="processTitle">One step at a time, together.</h2><p id="processAside">Good things happen when every detail has a place.</p></div>
+      <div class="process-grid" id="processGrid"></div>
+    </section>
+
+    <section class="testimonial-section section-pad" id="testimonials">
+      <div class="section-kicker"><span>06</span><span>KIND WORDS</span></div>
+      <div class="testimonial-heading"><p class="eyebrow">WORDS FROM THE HEART</p><h2 id="testimonialTitle">A little love from our couples.</h2></div>
+      <div class="testimonial-grid" id="testimonialGrid"></div>
+    </section>
+
+    <section class="faq-section section-pad" id="faq">
+      <div class="section-kicker"><span>07</span><span>GOOD TO KNOW</span></div>
+      <div class="faq-layout"><h2 id="faqTitle">A few things you might be wondering.</h2><div class="faq-list" id="faqList"></div></div>
+    </section>
+
+    <section class="closing-section" id="contact">
+      <div class="closing-image"><div class="photo"><div class="photo-fallback"><span>UPLOAD FOTO CLOSING</span><small>gambar/contact.jpg</small></div><img id="contactImage" src="gambar/contact.jpg" alt="Suasana perayaan pernikahan yang romantis"></div></div>
+      <div class="closing-content">
+        <p class="eyebrow" id="closingEyebrow">LET'S MAKE IT MEANINGFUL</p>
+        <h2 id="closingTitle">Your forever begins with a beautiful plan.</h2>
+        <p id="closingDescription">Ceritakan hari yang kalian impikan. Mari mulai merancangnya bersama.</p>
+        <a class="button button-light" href="#contact" id="contactCta"><span>◉</span> Start a conversation <span>↗</span></a>
+        <div class="contact-details"><span id="contactEmail">hello@everafter.example</span><span id="contactAddress">Jakarta, Indonesia</span><span id="contactHours">Senin–Sabtu · 09.00–18.00 WIB</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="#home" class="footer-brand" id="footerBrand">everafter</a>
+    <span id="footerDescriptor">WEDDING ORGANIZER · Jakarta, Indonesia</span>
+    <a href="https://instagram.com/" target="_blank" rel="noreferrer" class="footer-social" id="instagramLink">◎ <span id="instagramLabel">@everafter.wedding</span></a>
+    <span id="copyrightText">© 2026 EVERAFTER. All rights reserved.</span>
+    <span class="zigft-credit">WEBSITE DEMO BY ZIGFT STUDIO</span>
+  </footer>
+
+  <a class="floating-whatsapp" href="#contact" id="floatingWhatsapp" aria-label="Hubungi melalui WhatsApp"><b>◉</b><span>Let's talk</span></a>
+
+  <script>
+    /*
+      ==============================================================
+      ZIGFT STUDIO — MASTER CLIENT CONFIG
+      Untuk mengganti identitas calon klien, edit object CLIENT di bawah.
+      Untuk mengganti foto, letakkan file di folder "gambar" dan ubah
+      nama file di bagian images. Jangan mengubah kode section di bawah.
+      ==============================================================
+    */
+    const CLIENT = {
+      brand: {
+        name: "EVERAFTER",
+        descriptor: "WEDDING ORGANIZER",
+        logoText: "everafter",
+        location: "Jakarta, Indonesia",
+        established: "Since 2018"
+      },
+      theme: {
+        background: "#F8F6F1",
+        surface: "#EFECE4",
+        text: "#292923",
+        muted: "#77766D",
+        accent: "#A68B65",
+        accentDark: "#786044",
+        border: "#DDD8CD",
+        dark: "#302F29"
+      },
+      contact: {
+        whatsappNumber: "", // Isi nomor internasional tanpa +. Contoh: 6281234567890
+        whatsappGreeting: "Halo Everafter, saya ingin konsultasi mengenai wedding planning.",
+        email: "hello@everafter.example",
+        instagram: "https://instagram.com/",
+        instagramLabel: "@everafter.wedding",
+        address: "Jakarta, Indonesia",
+        responseTime: "Senin–Sabtu · 09.00–18.00 WIB"
+      },
+      images: {
+        hero: "gambar/hero.jpg",
+        about: "gambar/about.jpg",
+        portfolio: [
+          "gambar/gallery-1.jpg",
+          "gambar/gallery-2.jpg",
+          "gambar/gallery-3.jpg",
+          "gambar/gallery-4.jpg"
+        ],
+        contact: "gambar/contact.jpg"
+      },
+      hero: {
+        eyebrow: "A WEDDING EXPERIENCE, MADE PERSONAL",
+        titleLine1: "A day to",
+        titleLine2: "remember.",
+        description: "Bukan hanya tentang sebuah acara. Ini tentang cerita kalian, dirangkai menjadi perayaan yang penuh makna.",
+        primaryCta: "Rencanakan pernikahan",
+        secondaryCta: "Jelajahi karya kami",
+        imageAlt: "Dekorasi resepsi pernikahan elegan dengan bunga putih"
+      },
+      about: {
+        eyebrow: "THE HEART BEHIND EVERY DETAIL",
+        title: "Every love story deserves its own kind of magic.",
+        description: "Kami percaya setiap pasangan memiliki cerita yang berbeda. Karena itu, setiap perayaan kami rancang dengan mendengarkan, memahami, dan menerjemahkan karakter kalian ke dalam pengalaman yang autentik.",
+        signature: "With love, Everafter Team",
+        imageAlt: "Tim wedding organizer sedang menyiapkan detail acara"
+      },
+      services: {
+        title: "Thoughtfully planned. Beautifully delivered.",
+        intro: "Dari perencanaan menyeluruh hingga koordinasi di hari istimewa, kami hadir untuk membuat perjalanan menuju hari pernikahan terasa lebih tenang.",
+        items: [
+          { title: "Full Wedding Planning", description: "Pendampingan menyeluruh mulai dari konsep, budgeting, vendor selection, timeline, hingga eksekusi hari pernikahan." },
+          { title: "Wedding Day Organizer", description: "Koordinasi profesional pada hari acara agar setiap rangkaian berjalan tertata dan tepat waktu." },
+          { title: "Intimate Wedding", description: "Perayaan yang lebih dekat dan personal, dirancang dengan perhatian pada setiap detail kecil." },
+          { title: "Engagement & Ceremony", description: "Perencanaan acara lamaran, akad, pemberkatan, dan momen keluarga yang bermakna." }
+        ]
+      },
+      packages: {
+        title: "A thoughtful beginning to forever.",
+        intro: "Setiap pasangan memiliki kebutuhan yang berbeda. Ceritakan rencana kalian, dan kami akan membantu menemukan layanan yang tepat.",
+        priceNote: "Penawaran disesuaikan dengan kebutuhan, lokasi, dan skala acara.",
+        items: [
+          { name: "Intimate", subtitle: "For a heartfelt celebration", description: "Untuk perayaan yang hangat bersama orang-orang terdekat.", featured: false, features: ["Konsultasi konsep acara", "Koordinasi vendor terpilih", "Rundown dan timeline", "Koordinasi hari-H"] },
+          { name: "Signature", subtitle: "Our most loved experience", description: "Pendampingan lebih menyeluruh untuk perayaan yang dirancang personal.", featured: true, features: ["Semua layanan Intimate", "Wedding planning assistance", "Vendor management", "Wedding day coordination", "Personalized event flow"] },
+          { name: "The Complete", subtitle: "From the first idea to 'I do'", description: "Perencanaan end-to-end dengan perhatian pada setiap detail perayaan.", featured: false, features: ["Semua layanan Signature", "Budget planning assistance", "Venue & vendor sourcing", "Concept development", "Full event supervision"] }
+        ]
+      },
+      portfolio: {
+        title: "Celebrations with a story to tell.",
+        intro: "Setiap detail punya alasan. Setiap momen punya cerita.",
+        items: [
+          { title: "The Garden Vows", category: "Garden Wedding", location: "Bogor", year: "2025", alt: "Pernikahan outdoor dengan dekorasi taman" },
+          { title: "A Golden Evening", category: "Elegant Reception", location: "Jakarta", year: "2025", alt: "Resepsi malam dengan dekorasi elegan" },
+          { title: "A Quiet Promise", category: "Intimate Wedding", location: "Bandung", year: "2024", alt: "Dekorasi intimate wedding bernuansa hangat" },
+          { title: "In Bloom", category: "Floral Celebration", location: "Bali", year: "2024", alt: "Dekorasi pernikahan dengan rangkaian bunga" }
+        ]
+      },
+      process: {
+        title: "One step at a time, together.",
+        aside: "Good things happen when every detail has a place.",
+        steps: [
+          { title: "Let's Meet", description: "Kami mendengarkan cerita, visi, kebutuhan, dan prioritas kalian." },
+          { title: "Shape the Vision", description: "Konsep, anggaran, venue, dan vendor disusun menjadi rencana yang jelas." },
+          { title: "Bring It Together", description: "Kami mengelola detail, timeline, dan koordinasi bersama seluruh vendor." },
+          { title: "Enjoy Your Day", description: "Saat hari istimewa tiba, kalian bisa hadir sepenuhnya menikmati setiap momen." }
+        ]
+      },
+      testimonials: {
+        enabled: true,
+        title: "A little love from our couples.",
+        items: [
+          { quote: "Dari awal sampai hari-H, timnya sangat membantu dan detail. Kami bisa menikmati hari pernikahan tanpa harus memikirkan hal teknis.", names: "Alya & Raka", event: "Wedding celebration · Sample testimonial" },
+          { quote: "Konsep yang kami bayangkan diterjemahkan dengan sangat baik. Rasanya personal dan benar-benar mencerminkan kami.", names: "Nadia & Fajar", event: "Intimate wedding · Sample testimonial" }
+        ]
+      },
+      faq: {
+        title: "A few things you might be wondering.",
+        items: [
+          { question: "Kapan sebaiknya kami menghubungi wedding organizer?", answer: "Idealnya 8–12 bulan sebelum hari pernikahan untuk perencanaan menyeluruh. Namun, kami tetap terbuka untuk kebutuhan dengan timeline yang lebih singkat." },
+          { question: "Apakah Everafter melayani acara di luar Jakarta?", answer: "Ya. Ketersediaan layanan luar kota akan dibicarakan berdasarkan tanggal, lokasi, dan kebutuhan acara." },
+          { question: "Bisakah kami memilih vendor sendiri?", answer: "Tentu. Kami dapat berkolaborasi dengan vendor pilihan kalian atau membantu merekomendasikan vendor sesuai konsep dan anggaran." },
+          { question: "Bagaimana cara mendapatkan penawaran harga?", answer: "Hubungi kami melalui WhatsApp dan ceritakan gambaran acara kalian. Kami akan membantu menyusun penawaran berdasarkan kebutuhan." }
+        ]
+      },
+      closing: {
+        eyebrow: "LET'S MAKE IT MEANINGFUL",
+        title: "Your forever begins with a beautiful plan.",
+        description: "Ceritakan hari yang kalian impikan. Mari mulai merancangnya bersama."
+      },
+      demo: {
+        showRibbon: true,
+        ribbonText: "DEMO PREVIEW — BUATAN ZIGFT STUDIO",
+        footerCredit: "WEBSITE DEMO BY ZIGFT STUDIO"
+      },
+      seo: {
+        title: "Everafter Wedding Organizer | Your Story, Beautifully Celebrated",
+        description: "Wedding organizer untuk perayaan pernikahan yang personal, hangat, dan berkesan."
+      }
+    };
+
+    // Apply brand colors from the central config.
+    const root = document.documentElement;
+    root.style.setProperty("--bg", CLIENT.theme.background);
+    root.style.setProperty("--surface", CLIENT.theme.surface);
+    root.style.setProperty("--ink", CLIENT.theme.text);
+    root.style.setProperty("--muted", CLIENT.theme.muted);
+    root.style.setProperty("--accent", CLIENT.theme.accent);
+    root.style.setProperty("--accent-dark", CLIENT.theme.accentDark);
+    root.style.setProperty("--line", CLIENT.theme.border);
+    root.style.setProperty("--dark", CLIENT.theme.dark);
+    document.title = CLIENT.seo.title;
+    document.querySelector('meta[name="description"]').content = CLIENT.seo.description;
+
+    const setText = (id, value) => { const el = document.getElementById(id); if (el && value !== undefined) el.textContent = value; };
+    const setImage = (id, src, alt) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.src = src;
+      if (alt) el.alt = alt;
+      el.onerror = () => { el.style.display = "none"; };
+    };
+    const waUrl = (message) => {
+      const number = (CLIENT.contact.whatsappNumber || "").replace(/\D/g, "");
+      if (!number) return "#contact";
+      return `https://wa.me/${number}?text=${encodeURIComponent(message || CLIENT.contact.whatsappGreeting)}`;
+    };
+
+    setText("brandLogo", CLIENT.brand.logoText);
+    setText("brandDescriptor", CLIENT.brand.descriptor);
+    setText("brandLocation", CLIENT.brand.location);
+    setText("brandEstablished", CLIENT.brand.established);
+    setText("heroEyebrow", CLIENT.hero.eyebrow);
+    setText("heroTitle1", CLIENT.hero.titleLine1);
+    setText("heroTitle2", CLIENT.hero.titleLine2);
+    setText("heroDescription", CLIENT.hero.description);
+    setText("heroPrimary", CLIENT.hero.primaryCta + " ↗");
+    setText("heroSecondary", CLIENT.hero.secondaryCta + " ↓");
+    setText("aboutTitle", CLIENT.about.title);
+    setText("aboutDescription", CLIENT.about.description);
+    setText("aboutSignature", CLIENT.about.signature);
+    setText("servicesTitle", CLIENT.services.title);
+    setText("servicesIntro", CLIENT.services.intro);
+    setText("packagesTitle", CLIENT.packages.title);
+    setText("packagesIntro", CLIENT.packages.intro);
+    setText("priceNote", CLIENT.packages.priceNote);
+    setText("portfolioTitle", CLIENT.portfolio.title);
+    setText("portfolioIntro", CLIENT.portfolio.intro);
+    setText("processTitle", CLIENT.process.title);
+    setText("processAside", CLIENT.process.aside);
+    setText("testimonialTitle", CLIENT.testimonials.title);
+    setText("faqTitle", CLIENT.faq.title);
+    setText("closingEyebrow", CLIENT.closing.eyebrow);
+    setText("closingTitle", CLIENT.closing.title);
+    setText("closingDescription", CLIENT.closing.description);
+    setText("contactEmail", CLIENT.contact.email);
+    setText("contactAddress", CLIENT.contact.address);
+    setText("contactHours", CLIENT.contact.responseTime);
+    setText("instagramLabel", CLIENT.contact.instagramLabel);
+    setText("copyrightText", `© ${new Date().getFullYear()} ${CLIENT.brand.name}. All rights reserved.`);
+    setText("footerDescriptor", `${CLIENT.brand.descriptor} · ${CLIENT.brand.location}`);
+    setText("footerBrand", CLIENT.brand.logoText);
+    document.getElementById("instagramLink").href = CLIENT.contact.instagram;
+    document.getElementById("demoRibbon").textContent = CLIENT.demo.ribbonText;
+    document.getElementById("demoRibbon").style.display = CLIENT.demo.showRibbon ? "block" : "none";
+
+    setImage("heroImage", CLIENT.images.hero, CLIENT.hero.imageAlt);
+    setImage("aboutImage", CLIENT.images.about, CLIENT.about.imageAlt);
+    setImage("contactImage", CLIENT.images.contact, "Suasana perayaan pernikahan yang romantis");
+
+    document.getElementById("serviceList").innerHTML = CLIENT.services.items.map((item, i) => `
+      <article class="service-item">
+        <span class="service-number">${String(i + 1).padStart(2, "0")}</span>
+        <h3>${item.title}</h3><p>${item.description}</p><span class="service-arrow">↗</span>
+      </article>`).join("");
+
+    document.getElementById("packageGrid").innerHTML = CLIENT.packages.items.map((item, i) => `
+      <article class="package-card ${item.featured ? "featured" : ""}">
+        <div class="package-top"><span>0${i + 1} / SERVICE</span>${item.featured ? '<span class="popular-label">MOST LOVED</span>' : ""}</div>
+        <p class="package-subtitle">${item.subtitle}</p><h3>${item.name}</h3>
+        <p class="package-description">${item.description}</p><div class="package-rule"></div>
+        <ul>${item.features.map(feature => `<li>${feature}</li>`).join("")}</ul>
+        <a class="package-link" href="${waUrl(`Halo ${CLIENT.brand.name}, saya tertarik dengan layanan ${item.name}. Boleh saya konsultasi lebih lanjut?`)}" ${CLIENT.contact.whatsappNumber ? 'target="_blank" rel="noreferrer"' : ""}>Discuss this package <span>↗</span></a>
+      </article>`).join("");
+
+    document.getElementById("portfolioGrid").innerHTML = CLIENT.portfolio.items.map((item, i) => `
+      <article class="portfolio-card">
+        <div class="photo portfolio-image">
+          <div class="photo-fallback"><span>UPLOAD FOTO PORTFOLIO ${i + 1}</span><small>${CLIENT.images.portfolio[i] || "gambar/gallery-" + (i + 1) + ".jpg"}</small></div>
+          <img src="${CLIENT.images.portfolio[i] || ""}" alt="${item.alt}" onerror="this.style.display='none'">
+        </div>
+        <div class="portfolio-meta"><div><h3>${item.title}</h3><p>${item.category} <span>·</span> ${item.location}</p></div><span>${item.year}</span></div>
+      </article>`).join("");
+
+    document.getElementById("processGrid").innerHTML = CLIENT.process.steps.map((step, i) => `
+      <article class="process-step"><span>0${i + 1}</span><div><h3>${step.title}</h3><p>${step.description}</p></div></article>`).join("");
+
+    const testimonialSection = document.getElementById("testimonials");
+    if (!CLIENT.testimonials.enabled) testimonialSection.style.display = "none";
+    document.getElementById("testimonialGrid").innerHTML = CLIENT.testimonials.items.map(item => `
+      <article class="testimonial-card"><span class="quote-mark">“</span><p class="quote-text">${item.quote}</p>
+      <div class="quote-by"><strong>${item.names}</strong><span>${item.event}</span></div></article>`).join("");
+
+    document.getElementById("faqList").innerHTML = CLIENT.faq.items.map((item, i) => `
+      <article class="faq-item ${i === 0 ? "open" : ""}">
+        <button type="button" aria-expanded="${i === 0 ? "true" : "false"}"><span>${item.question}</span><span>⌄</span></button>
+        <p ${i === 0 ? "" : "hidden"}>${item.answer}</p>
+      </article>`).join("");
+
+    document.getElementById("faqList").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const item = button.closest(".faq-item");
+      const answer = item.querySelector("p");
+      const willOpen = answer.hidden;
+      document.querySelectorAll(".faq-item p").forEach(p => p.hidden = true);
+      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
+      document.querySelectorAll(".faq-item button").forEach(btn => btn.setAttribute("aria-expanded", "false"));
+      if (willOpen) {
+        answer.hidden = false;
+        item.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    ["headerCta","heroPrimary","contactCta","floatingWhatsapp"].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = waUrl();
+      if (CLIENT.contact.whatsappNumber) { el.target = "_blank"; el.rel = "noreferrer"; }
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.textContent = isOpen ? "☰" : "×";
+      mobileNav.hidden = isOpen;
+    });
+    mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mobileNav.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+  </script>
+</body>
+</html>
